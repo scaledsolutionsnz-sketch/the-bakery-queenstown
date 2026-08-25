@@ -5,937 +5,369 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="The Bakery Queenstown bakes fresh pies, breads, sandwiches, cakes, scones, muffins, cinnamon buns and great coffee daily from 37 Shotover Street.">
   <title>The Bakery Queenstown | Fresh Daily on Shotover Street</title>
+  <meta property="og:title" content="The Bakery Queenstown | Fresh Daily on Shotover Street">
+  <meta property="og:description" content="Fresh pies, breads, sandwiches, sweets and proper coffee baked daily at 37 Shotover Street, Queenstown.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/bakery-8.jpg">
+  <meta name="theme-color" content="#1B1713">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #182119;
-      --primary-2: #273822;
-      --accent: #f4a728;
-      --accent-2: #ffce63;
-      --cream: #f8f5ec;
-      --cream-2: #fffaf0;
-      --ink: #202018;
-      --muted: #6b675d;
-      --line: rgba(24, 33, 25, 0.14);
-      --glass: rgba(24, 33, 25, 0.72);
-      --shadow: 0 22px 70px rgba(24, 33, 25, 0.18);
-      --radius: 16px;
-      --heading: "Outfit", system-ui, sans-serif;
-      --body: "Mulish", system-ui, sans-serif;
+      --paper: #FBFAF6;
+      --paper-2: #F3F1E9;
+      --ink: #1B1713;
+      --ink-2: #262019;
+      --tan: #C97F35;
+      --tan-deep: #A9661F;
+      --tan-soft: rgba(201, 127, 53, 0.12);
+      --muted: #6E675C;
+      --line: rgba(27, 23, 19, 0.16);
+      --line-dark: rgba(251, 250, 246, 0.16);
+      --shadow: 0 18px 50px -24px rgba(27, 23, 19, 0.35);
+      --heading: "Familjen Grotesk", system-ui, sans-serif;
+      --body: "Instrument Sans", system-ui, sans-serif;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; accent-color: var(--tan); scrollbar-width: thin; scrollbar-color: var(--tan) var(--paper-2); }
     body {
       margin: 0;
       font-family: var(--body);
       color: var(--ink);
-      background: var(--cream);
+      background: var(--paper);
       line-height: 1.7;
+      font-size: 16.5px;
+      overflow-x: hidden;
     }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--tan); color: #fff; }
+    .wrap { width: min(1180px, 100% - 44px); margin-inline: auto; }
+    h1, h2, h3 { font-family: var(--heading); line-height: 1.04; letter-spacing: -0.015em; margin: 0; }
+    h2 { font-size: clamp(2rem, 4.4vw, 3.3rem); font-weight: 700; }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .nav {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 20;
-      display: flex;
-      justify-content: center;
-      padding: 12px clamp(18px, 4vw, 56px);
-      transition: background 0.3s ease, backdrop-filter 0.3s ease;
-    }
-
-    .nav.scrolled {
-      background: rgba(24, 33, 25, 0.72);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .nav-inner {
-      width: min(1180px, 100%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      color: white;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .brand img {
-      height: 54px;
-      width: auto;
-      display: block;
-      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35));
-    }
-
+    /* loader */
     #loader {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: grid;
-      place-items: center;
-      background: var(--primary);
+      position: fixed; inset: 0; z-index: 100;
+      display: grid; place-items: center;
+      background: var(--ink);
       transition: opacity 0.6s ease, visibility 0.6s ease;
     }
-
-    #loader.hidden {
-      opacity: 0;
-      visibility: hidden;
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    #loader img { width: min(280px, 56vw); height: auto; margin-inline: auto; animation: loaderPop 1s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+    #loader small {
+      display: block; margin-top: 20px; color: var(--tan); font-weight: 700;
+      font-size: 0.7rem; letter-spacing: 0.34em; text-transform: uppercase; text-align: center;
+      animation: loaderPop 1s ease 0.4s both;
     }
+    @keyframes loaderPop { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { #loader { display: none; } }
 
-    #loader img {
-      width: min(300px, 58vw);
-      height: auto;
-      animation: loaderPop 1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-    }
-
-    @keyframes loaderPop {
-      from { opacity: 0; transform: scale(0.9); }
-      to { opacity: 1; transform: none; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #loader { display: none; }
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: clamp(16px, 3vw, 34px);
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .nav-links a {
-      opacity: 0.86;
-      transition: opacity 0.2s ease, color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      opacity: 1;
-      color: var(--accent-2);
-    }
-
-    .nav-cta,
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 0;
-      border-radius: 999px;
-      min-height: 48px;
-      padding: 0 24px;
-      font-weight: 800;
-      font-family: var(--body);
-      color: #1b1508;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 14px 34px rgba(244, 167, 40, 0.33);
-      cursor: pointer;
-      transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .nav-cta:hover,
-    .btn:hover {
-      transform: translateY(-3px);
-      filter: brightness(1.04);
-      box-shadow: 0 18px 42px rgba(244, 167, 40, 0.42);
-    }
-
-    .hero {
-      min-height: 100vh;
-      position: relative;
-      display: grid;
-      align-items: end;
-      padding: 132px clamp(22px, 6vw, 76px) 78px;
-      color: white;
-      overflow: hidden;
-      background:
-        linear-gradient(90deg, rgba(10, 15, 11, 0.78), rgba(10, 15, 11, 0.5), rgba(10, 15, 11, 0.34)),
-        url("img/bakery-8.jpg") center / cover;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: auto -6% -8% -6%;
-      height: 22vh;
-      background: linear-gradient(180deg, rgba(248, 245, 236, 0), var(--cream) 76%);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      width: min(1180px, 100%);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(270px, 0.55fr);
-      gap: clamp(32px, 6vw, 84px);
-      align-items: end;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      width: fit-content;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 22px;
-      padding: 8px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+    /* nav */
+    .nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 40;
+      background: rgba(251, 250, 246, 0.94);
       backdrop-filter: blur(14px);
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--line);
     }
-
-    h1,
-    h2,
-    h3 {
-      font-family: var(--heading);
-      line-height: 1;
-      letter-spacing: 0;
-      margin: 0;
+    .nav-inner {
+      width: min(1180px, 100% - 44px); margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; height: 72px;
     }
-
-    h1 {
-      max-width: 920px;
-      font-size: clamp(3.5rem, 8vw, 7.8rem);
-      font-weight: 900;
+    .brand img { height: 46px; width: auto; filter: invert(1); }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 3vw, 32px); font-weight: 600; font-size: 0.95rem; }
+    .nav-links > a:not(.nav-cta) { color: var(--ink); border-bottom: 2px solid transparent; padding: 4px 0; transition: border-color 0.2s ease; }
+    .nav-links > a:not(.nav-cta):hover { border-color: var(--tan); }
+    .nav-cta, .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 0; border-radius: 999px; min-height: 48px; padding: 0 26px;
+      font-weight: 700; font-family: var(--body); font-size: 0.95rem;
+      color: #fff; background: var(--tan); cursor: pointer;
+      transition: background 0.22s ease, transform 0.22s ease;
     }
-
-    .hero-lede {
-      max-width: 660px;
-      margin: 26px 0 34px;
-      font-size: clamp(1.12rem, 2vw, 1.38rem);
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.86);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
-
+    .nav-cta:hover, .btn:hover { background: var(--tan-deep); transform: translateY(-2px); }
+    .btn:active { transform: scale(0.98); }
     .ghost-btn {
-      min-height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 22px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 999px;
-      color: white;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(14px);
-      font-weight: 800;
-      transition: transform 0.22s ease, background 0.22s ease;
-    }
-
-    .ghost-btn:hover {
-      transform: translateY(-3px);
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .hero-card {
-      padding: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: var(--radius);
-      background: rgba(24, 33, 25, 0.48);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.26);
-    }
-
-    .hero-card strong {
-      display: block;
-      font-family: var(--heading);
-      font-size: 2.3rem;
-      line-height: 1;
-      color: var(--accent-2);
-    }
-
-    .hero-card span {
-      display: block;
-      margin-top: 10px;
-      color: rgba(255, 255, 255, 0.82);
-      font-weight: 700;
-    }
-
-    section {
-      position: relative;
-      padding: clamp(78px, 10vw, 132px) clamp(22px, 6vw, 76px);
-    }
-
-    .section-inner {
-      width: min(1180px, 100%);
-      margin: 0 auto;
-    }
-
-    .split {
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(300px, 1.08fr);
-      gap: clamp(32px, 7vw, 92px);
-      align-items: center;
-    }
-
-    .section-kicker {
-      margin: 0 0 14px;
-      color: var(--primary-2);
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.11em;
-      font-size: 0.78rem;
-    }
-
-    h2 {
-      color: var(--primary);
-      font-size: clamp(2.4rem, 5vw, 4.9rem);
-      font-weight: 900;
-    }
-
-    .section-copy {
-      margin: 24px 0 0;
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .image-stack {
-      position: relative;
-      min-height: 520px;
-    }
-
-    .image-stack img {
-      position: absolute;
-      object-fit: cover;
-      border-radius: var(--radius);
-      border: 1px solid rgba(255, 255, 255, 0.54);
-      box-shadow: var(--shadow);
-    }
-
-    .image-stack .main {
-      inset: 0 9% 16% 0;
-      width: 78%;
-      height: 74%;
-    }
-
-    .image-stack .small {
-      right: 0;
-      bottom: 0;
-      width: 52%;
-      height: 45%;
-    }
-
-    .menu-grid {
-      margin-top: 42px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .menu-card,
-    .review-card,
-    .contact-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 250, 240, 0.86);
-      box-shadow: 0 16px 42px rgba(24, 33, 25, 0.09);
-      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
-    }
-
-    .menu-card:hover,
-    .review-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(244, 167, 40, 0.58);
-      box-shadow: 0 26px 60px rgba(24, 33, 25, 0.14);
-    }
-
-    .menu-card {
-      padding: 24px;
-    }
-
-    .menu-card h3 {
-      margin-bottom: 12px;
-      font-size: 1.25rem;
-      color: var(--primary);
-    }
-
-    .menu-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .dark-band {
-      color: white;
-      background:
-        linear-gradient(135deg, rgba(24, 33, 25, 0.96), rgba(39, 56, 34, 0.93)),
-        url("img/bakery-11.jpg") center / cover;
-      clip-path: polygon(0 5%, 100% 0, 100% 94%, 0 100%);
-    }
-
-    .dark-band h2,
-    .dark-band .section-kicker {
-      color: white;
-    }
-
-    .dark-band .section-copy {
-      color: rgba(255, 255, 255, 0.74);
-    }
-
-    .feature-list {
-      display: grid;
-      gap: 16px;
-      margin-top: 34px;
-    }
-
-    .feature-row {
-      display: grid;
-      grid-template-columns: 48px 1fr;
-      gap: 16px;
-      align-items: start;
-      padding: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.07);
-    }
-
-    .feature-row b {
-      display: grid;
-      place-items: center;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      color: #1b1508;
-      background: var(--accent);
-      font-family: var(--heading);
-      font-size: 1rem;
-    }
-
-    .feature-row h3 {
-      margin-bottom: 6px;
-      font-size: 1.15rem;
-      color: white;
-    }
-
-    .feature-row p {
-      margin: 0;
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .support-image {
-      min-height: 620px;
-      border-radius: var(--radius);
-      background:
-        linear-gradient(180deg, rgba(24, 33, 25, 0.08), rgba(24, 33, 25, 0.42)),
-        url("img/bakery-10.jpg") center / cover;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .gallery-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 28px;
-      margin-bottom: 36px;
-    }
-
-    .gallery-head .section-copy {
-      max-width: 430px;
-      margin-top: 0;
-      text-align: right;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr 1fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .gallery-item {
-      position: relative;
-      overflow: hidden;
-      min-height: 360px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(24, 33, 25, 0.1);
-      background: var(--primary);
-    }
-
-    .gallery-item.tall {
-      min-height: 520px;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.55s ease, filter 0.55s ease;
-    }
-
-    .gallery-item:hover img {
-      transform: scale(1.05);
-      filter: brightness(1.06);
-    }
-
-    .gallery-label {
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 18px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      color: white;
-      background: rgba(24, 33, 25, 0.68);
-      backdrop-filter: blur(16px);
-      font-weight: 800;
-    }
-
-    .reviews {
-      background:
-        radial-gradient(circle at 12% 0%, rgba(244, 167, 40, 0.18), transparent 34%),
-        linear-gradient(180deg, var(--cream), #eee8d8);
-    }
-
-    .rating-panel {
-      display: grid;
-      grid-template-columns: 0.8fr 1.2fr;
-      gap: clamp(28px, 5vw, 62px);
-      align-items: start;
-    }
-
-    .score-card {
-      position: sticky;
-      top: 110px;
-      padding: 34px;
-      border-radius: var(--radius);
-      color: white;
-      background: linear-gradient(145deg, var(--primary), var(--primary-2));
-      box-shadow: var(--shadow);
-    }
-
-    .score {
-      font-family: var(--heading);
-      font-size: clamp(4rem, 8vw, 7rem);
-      line-height: 0.9;
-      font-weight: 900;
-      color: var(--accent-2);
-    }
-
-    .score-card p {
-      margin: 18px 0 0;
-      color: rgba(255, 255, 255, 0.76);
-    }
-
-    .review-grid {
-      display: grid;
-      gap: 18px;
-    }
-
-    .review-card {
-      padding: 26px;
-    }
-
-    .stars {
-      color: #d48712;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-    }
-
-    .review-card p {
-      margin: 14px 0 18px;
-      color: var(--muted);
-    }
-
-    .review-card cite {
-      font-style: normal;
-      font-weight: 900;
-      color: var(--primary);
-    }
-
-    .contact {
-      padding-bottom: clamp(52px, 8vw, 96px);
-      background: var(--primary);
-      color: white;
-      clip-path: polygon(0 0, 100% 6%, 100% 100%, 0 100%);
-    }
-
-    .contact h2,
-    .contact .section-kicker {
-      color: white;
-    }
-
-    .contact .section-copy {
-      color: rgba(255, 255, 255, 0.74);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.84fr) minmax(320px, 1fr);
-      gap: clamp(30px, 7vw, 82px);
-      align-items: start;
-    }
-
-    .contact-details {
-      margin-top: 36px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .contact-details a,
-    .contact-details span {
-      display: flex;
-      width: fit-content;
-      color: rgba(255, 255, 255, 0.84);
-      font-weight: 700;
-    }
-
-    .contact-card {
-      padding: clamp(22px, 4vw, 34px);
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(16px);
-    }
-
-    form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 14px;
-      padding: 15px 16px;
-      color: white;
-      background: rgba(255, 255, 255, 0.09);
-      font: 600 0.96rem var(--body);
-      outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    input::placeholder,
-    textarea::placeholder {
-      color: rgba(255, 255, 255, 0.58);
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.13);
-    }
-
-    select {
-      color: rgba(255, 255, 255, 0.86);
-    }
-
-    textarea,
-    .full {
-      grid-column: 1 / -1;
-    }
-
-    textarea {
-      min-height: 140px;
-      resize: vertical;
-    }
-
-    .contact-photo {
-      width: 100%;
-      height: 250px;
-      object-fit: cover;
-      border-radius: 14px;
-      margin-bottom: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .contact-actions {
-      display: grid;
-      gap: 12px;
-    }
-
-    .contact-actions .btn,
-    .contact-actions .ghost-btn {
-      width: 100%;
-    }
-
-    footer {
-      padding: 26px clamp(22px, 6vw, 76px);
-      color: rgba(255, 255, 255, 0.7);
-      background: #111810;
-    }
-
-    .footer-inner {
-      width: min(1180px, 100%);
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-    }
-
+      min-height: 48px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 24px; border: 1.5px solid var(--ink); border-radius: 999px;
+      color: var(--ink); background: transparent; font-weight: 700; font-size: 0.95rem;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+    .ghost-btn:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--tan); outline-offset: 3px; }
+
+    /* hero */
+    .hero { padding: 150px 0 0; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(300px, 0.9fr);
+      gap: clamp(36px, 6vw, 80px); align-items: center;
+    }
+    .stamp {
+      display: inline-flex; align-items: center; gap: 9px;
+      border: 2px dashed var(--tan); color: var(--tan-deep);
+      padding: 8px 16px; border-radius: 8px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      transform: rotate(-1.2deg);
+    }
+    .hero h1 { font-size: clamp(3.2rem, 7vw, 5.8rem); font-weight: 700; margin: 26px 0 0; max-width: 11ch; }
+    .hero h1 em { font-style: normal; color: var(--tan); }
+    .hero-lede { max-width: 52ch; margin: 22px 0 0; font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 32px; }
     .gbadge {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      padding: 11px 18px;
-      border-radius: 999px;
-      background: rgba(24, 33, 25, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      backdrop-filter: blur(12px);
-      color: white;
-      font-weight: 700;
-      font-size: 0.92rem;
+      display: inline-flex; align-items: center; gap: 11px; margin-top: 26px;
+      padding: 11px 18px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--line);
+      color: var(--ink); font-weight: 600; font-size: 0.92rem;
+      box-shadow: 0 10px 26px -18px rgba(27, 23, 19, 0.5);
       transition: border-color 0.3s ease;
     }
-    .gbadge:hover { border-color: var(--accent-2); }
+    .gbadge:hover { border-color: var(--tan); }
     .gbadge .gmark { width: 19px; height: 19px; flex: none; }
-    .gbadge .gstars { color: var(--accent-2); letter-spacing: 2px; font-size: 0.86rem; }
-    .gbadge--light {
-      background: rgba(255, 250, 240, 0.9);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      box-shadow: 0 12px 28px rgba(24, 33, 25, 0.1);
-      margin-top: 18px;
-    }
+    .gbadge .gstars { color: var(--tan); letter-spacing: 2px; font-size: 0.86rem; }
     .rotq {
-      margin-top: 16px;
-      max-width: 560px;
-      background: rgba(24, 33, 25, 0.55);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      color: white;
+      margin-top: 16px; max-width: 560px;
+      border-top: 2px dashed var(--line); border-bottom: 2px dashed var(--line);
+      padding: 16px 4px;
     }
-    .rotq__text { margin: 0 0 7px; font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,.94); transition: opacity 0.45s ease; }
-    .rotq__who { font-size: 0.78rem; letter-spacing: 0.06em; color: var(--accent-2); font-weight: 800; transition: opacity 0.45s ease; }
+    .rotq__text { margin: 0 0 7px; font-size: 0.96rem; line-height: 1.6; color: var(--ink); transition: opacity 0.45s ease; }
+    .rotq__who { font-size: 0.78rem; letter-spacing: 0.08em; color: var(--tan-deep); font-weight: 700; text-transform: uppercase; transition: opacity 0.45s ease; }
     .rotq.swap .rotq__text, .rotq.swap .rotq__who { opacity: 0; }
     @media (min-width: 760px) { .rotq__text { min-height: 3.2em; } }
+    .hero-photo { position: relative; margin: 0; }
+    .hero-photo img {
+      width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    .hero-photo::after {
+      content: ""; position: absolute; inset: 18px -18px auto 18px;
+      height: calc(100% - 36px);
+      border: 2px solid var(--tan); border-radius: 14px; z-index: -1;
+    }
+    .hero-photo figcaption { margin-top: 30px; font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+
+    /* ticker */
+    .ticker {
+      margin-top: clamp(60px, 8vw, 100px);
+      background: var(--ink); color: var(--paper);
+      overflow: hidden; white-space: nowrap; padding: 13px 0;
+    }
+    .ticker .track { display: inline-block; animation: tick 30s linear infinite; }
+    .ticker span {
+      font-family: var(--heading); font-weight: 600; font-size: 1.05rem;
+      letter-spacing: 0.06em; padding: 0 1.4em;
+    }
+    .ticker span i { font-style: normal; color: var(--tan); padding-right: 1.4em; }
+    @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .ticker .track { animation: none; } }
+
+    section { padding: clamp(72px, 9vw, 120px) 0; }
+
+    .split {
+      display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(300px, 1.05fr);
+      gap: clamp(32px, 7vw, 88px); align-items: center;
+    }
+    .section-copy { margin: 22px 0 0; max-width: 58ch; color: var(--muted); }
+    .image-stack { position: relative; min-height: 500px; }
+    .image-stack img {
+      position: absolute; object-fit: cover; border-radius: 14px; box-shadow: var(--shadow);
+    }
+    .image-stack .main { inset: 0 10% 18% 0; width: 78%; height: 72%; }
+    .image-stack .small { right: 0; bottom: 0; width: 54%; height: 46%; border: 6px solid var(--paper); }
+
+    /* counter board */
+    .boards {
+      margin-top: 54px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px);
+    }
+    .board h3 {
+      font-size: 1.3rem; font-weight: 700; padding-bottom: 14px;
+      border-bottom: 2px dashed var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+    }
+    .board h3 small { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tan-deep); }
+    .board ul { list-style: none; margin: 8px 0 0; padding: 0; }
+    .board li { display: flex; align-items: baseline; gap: 12px; padding: 13px 0; }
+    .board b { font-family: var(--heading); font-weight: 600; font-size: 1.02rem; white-space: nowrap; }
+    .board .lead { flex: 1; border-bottom: 2px dotted rgba(27, 23, 19, 0.3); transform: translateY(-4px); min-width: 30px; }
+    .board span { color: var(--muted); font-size: 0.9rem; text-align: right; max-width: 24ch; }
+
+    /* dark band */
+    .dark-band { background: var(--ink); color: var(--paper); }
+    .dark-band h2 { color: var(--paper); }
+    .dark-band .section-copy { color: rgba(251, 250, 246, 0.72); }
+    .band-grid {
+      display: grid; grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(32px, 7vw, 88px); align-items: center;
+    }
+    .support-image {
+      width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px;
+      box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.8);
+    }
+    .why-list { margin-top: 40px; display: grid; }
+    .why-row {
+      display: grid; grid-template-columns: 72px 1fr; gap: 20px; align-items: start;
+      padding: 24px 0; border-top: 1px solid var(--line-dark);
+    }
+    .why-row b {
+      font-family: var(--heading); font-weight: 700; font-size: 2.2rem; line-height: 1;
+      color: var(--tan);
+    }
+    .why-row h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; color: var(--paper); }
+    .why-row p { margin: 0; color: rgba(251, 250, 246, 0.7); font-size: 0.97rem; }
+
+    /* gallery */
+    .gallery-head { max-width: 640px; }
+    .masonry { margin-top: 46px; columns: 3; column-gap: 20px; }
+    .masonry figure { margin: 0 0 20px; break-inside: avoid; }
+    .masonry img { width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shadow); }
+    .masonry figcaption { margin-top: 10px; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+
+    /* reviews */
+    .reviews { background: var(--paper-2); }
+    .rating-panel {
+      display: grid; grid-template-columns: minmax(280px, 0.75fr) 1.25fr;
+      gap: clamp(30px, 5vw, 70px); align-items: start;
+    }
+    .score-card { position: sticky; top: 110px; }
+    .score {
+      font-family: var(--heading); font-weight: 700;
+      font-size: clamp(5rem, 10vw, 8rem); line-height: 0.9; color: var(--ink);
+    }
+    .score-card .gbadge { margin-top: 20px; }
+    .score-card p { margin: 20px 0 0; color: var(--muted); max-width: 30ch; }
+    .review-grid { display: grid; }
+    .review-card { padding: 28px 0; border-top: 2px dashed var(--line); }
+    .review-card:first-child { border-top: 0; padding-top: 0; }
+    .stars { color: var(--tan-deep); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; }
+    .review-card p { margin: 12px 0 14px; color: var(--ink); font-size: 1.02rem; max-width: 62ch; }
+    .review-card cite { font-style: normal; font-weight: 700; font-size: 0.88rem; color: var(--muted); }
+
+    /* contact */
+    .contact-head { max-width: 640px; margin-bottom: 44px; }
     .contact-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      max-width: 1120px;
-      margin: 42px auto 0;
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(14px);
+      display: grid; grid-template-columns: 1fr 1fr;
+      max-width: 1120px; margin: 0 auto;
+      border-radius: 18px; overflow: hidden;
+      background: var(--ink); color: var(--paper);
+      box-shadow: 0 26px 70px -30px rgba(27, 23, 19, 0.55);
     }
     .cmap { line-height: 0; min-height: 100%; }
     .cmap iframe { width: 100%; height: 100%; min-height: 540px; border: 0; display: block; filter: saturate(0.92); }
-    .cpanel { padding: 36px 32px; }
-    .cpanel .contact-actions { margin-bottom: 22px; }
+    .cpanel { padding: 42px 38px; }
+    .cpanel h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
+    .cpanel > p { margin: 0 0 24px; color: rgba(251, 250, 246, 0.72); font-size: 0.95rem; }
+    .contact-actions { display: grid; gap: 12px; margin-bottom: 24px; }
+    .contact-actions .ghost-btn { border-color: rgba(251, 250, 246, 0.5); color: var(--paper); }
+    .contact-actions .ghost-btn:hover { background: var(--paper); color: var(--ink); }
     .crow {
-      display: flex;
-      gap: 13px;
-      align-items: flex-start;
-      padding: 12px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      color: rgba(255, 255, 255, 0.84);
-      font-weight: 600;
-      font-size: 0.94rem;
+      display: flex; gap: 13px; align-items: flex-start; padding: 12px 0;
+      border-top: 1px solid var(--line-dark);
+      font-size: 0.94rem; color: rgba(251, 250, 246, 0.72);
     }
-    .crow b { color: white; display: block; }
-    .crow small { color: rgba(255, 255, 255, 0.62); font-weight: 600; }
+    .crow b { color: var(--paper); display: block; font-weight: 700; }
     .socials { display: flex; gap: 12px; margin-top: 20px; }
     .socials a {
       width: 44px; height: 44px; border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid var(--line-dark);
       display: inline-flex; align-items: center; justify-content: center;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(251, 250, 246, 0.85);
       transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
-    .socials a:hover { border-color: var(--accent-2); color: var(--accent-2); transform: translateY(-2px); }
+    .socials a:hover { border-color: var(--tan); color: var(--tan); transform: translateY(-2px); }
     .socials svg { width: 19px; height: 19px; }
-    @media (max-width: 880px) {
-      .contact-box { display: flex; flex-direction: column-reverse; }
-      .cmap iframe { min-height: 320px; }
-      .cpanel { padding: 28px 22px; }
+
+    footer { padding: 30px 0 34px; color: var(--muted); background: var(--paper); border-top: 1px solid var(--line); }
+    .footer-inner {
+      width: min(1180px, 100% - 44px); margin-inline: auto;
+      display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      font-size: 0.9rem;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .stagger > * {
-      transition-delay: calc(var(--i, 0) * 85ms);
-    }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .stagger > * { transition-delay: calc(var(--i, 0) * 85ms); }
 
     @media (max-width: 980px) {
-      .hero-content,
-      .split,
-      .rating-panel,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-card,
-      .score-card {
-        position: static;
-      }
-
-      .menu-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .gallery-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .gallery-item:first-child {
-        grid-column: 1 / -1;
-      }
-
-      .gallery-head {
-        align-items: start;
-        flex-direction: column;
-      }
-
-      .gallery-head .section-copy {
-        text-align: left;
-      }
+      .hero-grid, .split, .band-grid, .rating-panel { grid-template-columns: 1fr; }
+      .hero-photo { max-width: 480px; }
+      .score-card { position: static; }
+      .masonry { columns: 2; }
+      .boards { grid-template-columns: 1fr; }
+      .band-grid .support-image { max-width: 480px; }
     }
-
     @media (max-width: 720px) {
-      .nav-links a {
-        display: none;
-      }
-
-      .nav-cta {
-        min-height: 42px;
-        padding: 0 16px;
-        font-size: 0.86rem;
-      }
-
-      .hero {
-        min-height: 92vh;
-        padding-top: 112px;
-      }
-
-      .hero-actions {
-        align-items: stretch;
-      }
-
-      .btn,
-      .ghost-btn {
-        width: 100%;
-      }
-
-      .menu-grid,
-      .gallery-grid,
-      form {
-        grid-template-columns: 1fr;
-      }
-
-      .image-stack {
-        min-height: 420px;
-      }
-
-      .image-stack .main {
-        width: 86%;
-        height: 68%;
-      }
-
-      .image-stack .small {
-        width: 62%;
-        height: 42%;
-      }
-
-      .support-image {
-        min-height: 420px;
-      }
-
-      .gallery-item,
-      .gallery-item.tall {
-        min-height: 340px;
-      }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding-top: 120px; }
+      .btn, .ghost-btn { width: 100%; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .masonry { columns: 1; }
+      .image-stack { min-height: 420px; }
+      .board span { max-width: 18ch; }
+      .contact-box { display: flex; flex-direction: column-reverse; }
+      .cmap iframe { min-height: 320px; }
+      .cpanel { padding: 30px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
-  <div id="loader" aria-hidden="true"><img src="img/logo-white.png" alt=""></div>
+  <div id="loader" aria-hidden="true">
+    <div>
+      <img src="img/logo-white.png" alt="">
+      <small>Fresh daily &middot; 6am &middot; Shotover Street</small>
+    </div>
+  </div>
+
   <nav class="nav" aria-label="Main navigation">
     <div class="nav-inner">
       <a class="brand" href="#top" aria-label="The Bakery Queenstown home"><img src="img/logo-white.png" alt="The Bakery Queenstown"></a>
       <div class="nav-links">
-        <a href="#menu">Menu</a>
-        <a href="#gallery">Fresh Daily</a>
+        <a href="#menu">The counter</a>
+        <a href="#gallery">Fresh daily</a>
         <a href="#reviews">Reviews</a>
-        <a class="nav-cta" href="#contact">Order Enquiry</a>
+        <a class="nav-cta" href="tel:+6434428698">Call 03 442 8698</a>
       </div>
     </div>
   </nav>
 
   <main id="top">
     <header class="hero">
-      <div class="hero-content">
+      <div class="wrap hero-grid">
         <div class="reveal">
-          <p class="eyebrow">37 Shotover Street &bull; Open from 6am</p>
-          <h1>The Bakery Queenstown</h1>
+          <span class="stamp">37 Shotover Street &middot; from 6am</span>
+          <h1>The Bakery <em>Queenstown</em></h1>
           <p class="hero-lede">Fresh pies, breads, sandwiches, sweets and proper coffee baked daily in the heart of Queenstown.</p>
           <div class="hero-actions">
-            <a class="btn" href="#menu">See What We Bake</a>
+            <a class="btn" href="#menu">See what we bake</a>
             <a class="ghost-btn" href="tel:+6434428698">Call 03 442 8698</a>
           </div>
-        </div>
-        <aside class="reveal" style="--i: 1;" aria-label="Google reviews">
-          <a class="gbadge" href="#reviews"><svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.8-3.8H1.2v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.2a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3.4.6 4.6 1.8l3.5-3.5A12 12 0 0 0 1.2 6.6l4.1 3.1A7.2 7.2 0 0 1 12 4.7z"/></svg><span class="gstars" aria-hidden="true">★★★★★</span><span><strong>4.5</strong> on Google reviews</span></a>
+          <a class="gbadge" href="#reviews">
+            <svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.8-3.8H1.2v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.2a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3.4.6 4.6 1.8l3.5-3.5A12 12 0 0 0 1.2 6.6l4.1 3.1A7.2 7.2 0 0 1 12 4.7z"/></svg>
+            <span class="gstars" aria-hidden="true">★★★★★</span>
+            <span><strong>4.5</strong> on Google reviews</span>
+          </a>
           <div class="rotq" id="rotq" aria-live="polite">
             <p class="rotq__text" id="rotqText">"This was my favourite pie that I have tried in New Zealand thus far. Recommend!"</p>
             <span class="rotq__who" id="rotqWho">zhr bng &middot; Google review</span>
           </div>
-        </aside>
+        </div>
+        <figure class="hero-photo reveal" style="--i: 1;">
+          <img src="img/bakery-8.jpg" alt="The Bakery Queenstown counter stacked with fresh pies and pastries" fetchpriority="high">
+          <figcaption>The cabinet at opening, baked that morning.</figcaption>
+        </figure>
       </div>
+      <div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
     </header>
 
     <section id="menu">
-      <div class="section-inner split">
+      <div class="wrap split">
         <div class="reveal">
-          <p class="section-kicker">Baked before Queenstown wakes</p>
           <h2>Hot pies, fresh bread and cabinet favourites from first light.</h2>
-          <p class="section-copy">The Bakery Queenstown is built for early risers, hikers, tradies, travellers and locals who want something fresh, filling and good value right on Shotover Street. From potato top and butter chicken pies to cinnamon buns, muffins, scones and sandwiches, the cabinet is made for a proper Queenstown day.</p>
-          <a class="gbadge gbadge--light" href="#reviews"><svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.8-3.8H1.2v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.2a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3.4.6 4.6 1.8l3.5-3.5A12 12 0 0 0 1.2 6.6l4.1 3.1A7.2 7.2 0 0 1 12 4.7z"/></svg><span class="gstars" aria-hidden="true">★★★★★</span><span><strong>4.5</strong> on Google reviews</span></a>
+          <p class="section-copy">The Bakery Queenstown is built for early risers, hikers, tradies, travellers and locals who want something fresh, filling and good value right on Shotover Street. The cabinet is made for a proper Queenstown day.</p>
         </div>
         <div class="image-stack reveal">
           <img class="main" src="img/bakery-3.jpg" alt="The Bakery Queenstown cabinet full of fresh pastries and sweets">
@@ -943,49 +375,52 @@
         </div>
       </div>
 
-      <div class="section-inner menu-grid stagger" aria-label="Menu highlights">
-        <article class="menu-card reveal" style="--i: 0;">
-          <h3>Queenstown pies</h3>
-          <p>Potato top, butter chicken, steak and cheese, sausage rolls and warm savoury favourites with flaky pastry.</p>
-        </article>
-        <article class="menu-card reveal" style="--i: 1;">
-          <h3>Fresh sandwiches</h3>
-          <p>Generous rolls and sandwiches made for takeaway lunches, lakefront stops and quick Shotover Street bites.</p>
-        </article>
-        <article class="menu-card reveal" style="--i: 2;">
-          <h3>Cakes and slices</h3>
-          <p>Cakes, slices, muffins, scones and sweet cabinet classics for morning tea, afternoon treats or the road.</p>
-        </article>
-        <article class="menu-card reveal" style="--i: 3;">
-          <h3>Great coffee</h3>
-          <p>Early coffee from 6am, ideal before the trails, the slopes, work, or a wander through central Queenstown.</p>
-        </article>
+      <div class="wrap boards" aria-label="What we bake">
+        <div class="board reveal">
+          <h3>Savoury <small>Baked daily</small></h3>
+          <ul>
+            <li><b>Potato top pie</b><i class="lead"></i><span>A Queenstown staple, piled high</span></li>
+            <li><b>Butter chicken pie</b><i class="lead"></i><span>The one people cross the street for</span></li>
+            <li><b>Steak &amp; cheese</b><i class="lead"></i><span>Flaky pastry, generous fill</span></li>
+            <li><b>Sausage rolls</b><i class="lead"></i><span>Warm from the oven all morning</span></li>
+            <li><b>Fresh sandwiches</b><i class="lead"></i><span>Rolls and sandwiches made for takeaway</span></li>
+          </ul>
+        </div>
+        <div class="board reveal" style="--i: 1;">
+          <h3>Sweet &amp; coffee <small>From 6am</small></h3>
+          <ul>
+            <li><b>Cinnamon buns</b><i class="lead"></i><span>A morning-tea regular</span></li>
+            <li><b>Cakes &amp; slices</b><i class="lead"></i><span>Sweet cabinet classics by the piece</span></li>
+            <li><b>Muffins &amp; scones</b><i class="lead"></i><span>For the road or the lakefront</span></li>
+            <li><b>Cromboloni</b><i class="lead"></i><span>New on the specials board</span></li>
+            <li><b>Proper coffee</b><i class="lead"></i><span>Early, before the trails and the slopes</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <section class="dark-band">
-      <div class="section-inner split">
-        <div class="support-image reveal" role="img" aria-label="Coffee and baked goods ready for breakfast in Queenstown"></div>
+      <div class="wrap band-grid">
+        <img class="support-image reveal" src="img/bakery-10.jpg" alt="Coffee and baked goods ready for breakfast in Queenstown" loading="lazy">
         <div class="reveal">
-          <p class="section-kicker">Why people cross the street</p>
           <h2>A proper local bakery in the busiest part of town.</h2>
           <p class="section-copy">Right in the centre of Queenstown, The Bakery keeps things simple: bake fresh, serve fast, keep the cabinet full, and make sure people leave with something worth coming back for.</p>
-          <div class="feature-list stagger">
-            <div class="feature-row reveal" style="--i: 0;">
+          <div class="why-list stagger">
+            <div class="why-row reveal" style="--i: 0;">
               <b>01</b>
               <div>
                 <h3>Open early for the 6am crowd</h3>
                 <p>Breakfast pies, coffee and baked goods for hikers, tour groups, workers and anyone heading out before the rush.</p>
               </div>
             </div>
-            <div class="feature-row reveal" style="--i: 1;">
+            <div class="why-row reveal" style="--i: 1;">
               <b>02</b>
               <div>
                 <h3>Known for serious pie options</h3>
                 <p>Regulars and visitors call out the potato top, butter chicken and steak combinations as the kind of pies that make the stop worthwhile.</p>
               </div>
             </div>
-            <div class="feature-row reveal" style="--i: 2;">
+            <div class="why-row reveal" style="--i: 2;">
               <b>03</b>
               <div>
                 <h3>Good value in central Queenstown</h3>
@@ -998,80 +433,79 @@
     </section>
 
     <section id="gallery">
-      <div class="section-inner">
-        <div class="gallery-head">
-          <div class="reveal">
-            <p class="section-kicker">Fresh daily</p>
-            <h2>Cabinet food made for real Queenstown days.</h2>
-            <a class="gbadge gbadge--light" href="#reviews"><svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.8-3.8H1.2v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.2a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3.4.6 4.6 1.8l3.5-3.5A12 12 0 0 0 1.2 6.6l4.1 3.1A7.2 7.2 0 0 1 12 4.7z"/></svg><span class="gstars" aria-hidden="true">★★★★★</span><span><strong>4.5</strong> on Google reviews</span></a>
-          </div>
-          <p class="section-copy reveal">Grab a coffee and pie before the trails, pick up lunch between shops, or take a box of sweets back to the crew.</p>
+      <div class="wrap">
+        <div class="gallery-head reveal">
+          <h2>Cabinet food made for real Queenstown days.</h2>
+          <p class="section-copy">Grab a coffee and pie before the trails, pick up lunch between shops, or take a box of sweets back to the crew.</p>
         </div>
-
-        <div class="gallery-grid stagger">
-          <figure class="gallery-item tall reveal" style="--i: 0;">
-            <img src="img/bakery-5.jpg" alt="A hot pie held up in the sunshine near the Queenstown lakefront">
-            <figcaption class="gallery-label">Hot pies straight from the cabinet</figcaption>
+        <div class="masonry stagger">
+          <figure class="reveal" style="--i: 0;">
+            <img src="img/bakery-5.jpg" alt="A hot pie held up in the sunshine near the Queenstown lakefront" loading="lazy">
+            <figcaption>Hot pies straight from the cabinet.</figcaption>
           </figure>
-          <figure class="gallery-item reveal" style="--i: 1;">
-            <img src="img/bakery-6.jpg" alt="Layered cake with cream and chocolate from the sweet cabinet">
-            <figcaption class="gallery-label">Cakes, slices and sweet treats</figcaption>
+          <figure class="reveal" style="--i: 1;">
+            <img src="img/bakery-6.jpg" alt="Layered cake with cream and chocolate from the sweet cabinet" loading="lazy">
+            <figcaption>Cakes, slices and sweet treats.</figcaption>
           </figure>
-          <figure class="gallery-item tall reveal" style="--i: 2;">
-            <img src="img/bakery-2.jpg" alt="New cromboloni pastries in front of the chalkboard specials sign">
-            <figcaption class="gallery-label">New cromboloni and cabinet specials</figcaption>
+          <figure class="reveal" style="--i: 2;">
+            <img src="img/bakery-2.jpg" alt="New cromboloni pastries in front of the chalkboard specials sign" loading="lazy">
+            <figcaption>New cromboloni on the specials board.</figcaption>
           </figure>
-          <figure class="gallery-item reveal" style="--i: 3;">
-            <img src="img/bakery-4.jpg" alt="Cabinet full of fresh sandwiches, rolls and lunch options">
-            <figcaption class="gallery-label">Fresh sandwiches and lunch staples</figcaption>
+          <figure class="reveal" style="--i: 3;">
+            <img src="img/bakery-4.jpg" alt="Cabinet full of fresh sandwiches, rolls and lunch options" loading="lazy">
+            <figcaption>Fresh sandwiches and lunch staples.</figcaption>
           </figure>
-          <figure class="gallery-item reveal" style="--i: 4;">
-            <img src="img/bakery-12.jpg" alt="Tray of golden pies fresh out of the oven">
-            <figcaption class="gallery-label">Golden pies baked from first light</figcaption>
+          <figure class="reveal" style="--i: 4;">
+            <img src="img/bakery-12.jpg" alt="Tray of golden pies fresh out of the oven" loading="lazy">
+            <figcaption>Golden pies baked from first light.</figcaption>
           </figure>
-          <figure class="gallery-item reveal" style="--i: 5;">
-            <img src="img/bakery-7.jpg" alt="Customers at The Bakery entrance on Shotover Street">
-            <figcaption class="gallery-label">Find us on Shotover Street</figcaption>
+          <figure class="reveal" style="--i: 5;">
+            <img src="img/bakery-7.jpg" alt="Customers at The Bakery entrance on Shotover Street" loading="lazy">
+            <figcaption>Find us on Shotover Street.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
     <section id="reviews" class="reviews">
-      <div class="section-inner rating-panel">
+      <div class="wrap rating-panel">
         <aside class="score-card reveal">
-          <p class="section-kicker">Google review highlights</p>
           <div class="score">4.5</div>
+          <a class="gbadge" href="https://www.google.com/maps/search/?api=1&query=The+Bakery+37+Shotover+Street+Queenstown" target="_blank" rel="noopener">
+            <svg class="gmark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.8-3.8H1.2v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.2a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3.4.6 4.6 1.8l3.5-3.5A12 12 0 0 0 1.2 6.6l4.1 3.1A7.2 7.2 0 0 1 12 4.7z"/></svg>
+            <span class="gstars" aria-hidden="true">★★★★★</span>
+            <span>Google reviews</span>
+          </a>
           <p>Customers regularly mention the pie range, friendly service, good coffee and the convenience of a quick Shotover Street stop.</p>
         </aside>
         <div class="review-grid stagger">
           <article class="review-card reveal" style="--i: 0;">
-            <div class="stars">5.0 / 5</div>
+            <div class="stars">★★★★★ 5.0</div>
             <p>"Small cafe with few seatings. Every pastry I got was good. Ordered the anzac cookie, cinnamon roll and chicken &amp; cranberry pie. This was my favourite pie that I have tried in New Zealand thus far. Recommend!"</p>
             <cite>zhr bng, Google review</cite>
           </article>
           <article class="review-card reveal" style="--i: 1;">
-            <div class="stars">5.0 / 5</div>
+            <div class="stars">★★★★★ 5.0</div>
             <p>"Pepper steak and mince &amp; cheese pies were very good. They also have a deal on for a pie and a coffee for 11.50 which is a good price for the area. Staff super friendly, would go here over queuing across the street any day!"</p>
             <cite>Austen Virr, Google review</cite>
           </article>
           <article class="review-card reveal" style="--i: 2;">
-            <div class="stars">5.0 / 5</div>
+            <div class="stars">★★★★★ 5.0</div>
             <p>"This bakery is the best bakery in New Zealand. I live in Auckland and the 2 times I have gone to Queenstown in the last year my breakfast has only been the bakery. Everything is delicious, the pies, sausage rolls, sweet treats, coffees. I can't wait til I return :)"</p>
             <cite>caitlin jenkins, Google review</cite>
           </article>
           <article class="review-card reveal" style="--i: 3;">
-            <div class="stars">5.0 / 5</div>
+            <div class="stars">★★★★★ 5.0</div>
             <p>"Ferg Bakery queuing out the door? Cross the road and try The Bakery instead. Just as good with fab muffins and cinnamon swirls. Pies, breakfast pots, teas and coffee too. Plus a few tables and chairs inside."</p>
             <cite>Shaun L, Google review</cite>
           </article>
           <article class="review-card reveal" style="--i: 4;">
-            <div class="stars">4.0 / 5</div>
-            <p>"They don't mess around here, service is quick and the pies are excellent. Opted for the pie and coffee deal for around $11 choosing the chicken cranberry and brie and a flat white and I have zero complaints. Ferg bakery across the street often has a line covering the block. Pay a visit here, you won't regret it."</p>
+            <div class="stars">★★★★ 4.0</div>
+            <p>"They don't mess around here, service is quick and the pies are excellent. Opted for the pie and coffee deal for around $11 choosing the chicken cranberry and brie and a flat white and I have zero complaints. Pay a visit here, you won't regret it."</p>
             <cite>Cam, Google review</cite>
           </article>
           <article class="review-card reveal" style="--i: 5;">
-            <div class="stars">5.0 / 5</div>
+            <div class="stars">★★★★★ 5.0</div>
             <p>"We tried the pies and really enjoyed them, especially the Big Mac one. We also had a muesli treat which we liked as well. The coffee was good too and the staff was very friendly."</p>
             <cite>Franziska E., Google review</cite>
           </article>
@@ -1079,11 +513,10 @@
       </div>
     </section>
 
-    <section id="contact" class="contact">
-      <div class="section-inner">
-        <div class="reveal">
-          <p class="section-kicker">Visit or enquire</p>
-          <h2>Find The Bakery Queenstown at 37 Shotover Street.</h2>
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-head reveal">
+          <h2>Find us at 37 Shotover Street.</h2>
           <p class="section-copy">Planning a group order, checking cabinet options, or want to talk through a larger bakery request? Give Sonita and the team a call or flick through an email.</p>
         </div>
         <div class="contact-box reveal">
@@ -1091,14 +524,15 @@
             <iframe title="Map showing The Bakery at 37 Shotover Street, Queenstown" src="https://www.google.com/maps?q=The%20Bakery%2C%2037%20Shotover%20Street%2C%20Queenstown%2C%20New%20Zealand&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
           <div class="cpanel">
+            <h3>Call in, or get in touch</h3>
+            <p>The fastest way to sort an order is a quick call. Email works for anything bigger.</p>
             <div class="contact-actions">
               <a class="btn" href="tel:+6434428698">Call 03 442 8698</a>
               <a class="ghost-btn" href="#" data-gmail data-user="queenstownbakery" data-domain="gmail.com" data-su="Bakery%20enquiry" data-body="Hi%20Sonita%2C%0A%0AI%27d%20like%20to%20ask%20about%3A%20">Email the Bakery</a>
             </div>
-            <div class="crow"><div><b>37 Shotover Street</b><small>Queenstown, New Zealand</small></div></div>
-            <div class="crow"><div><b>03 442 8698</b><small>Give us a call, we answer</small></div></div>
-            <div class="crow"><div><b>Email the team</b><small>Group orders, cabinet questions and requests</small></div></div>
-            <div class="crow"><div><b>Open from 6am daily</b><small>Early coffee before the trails and the slopes</small></div></div>
+            <div class="crow"><div><b>37 Shotover Street</b>Queenstown, New Zealand</div></div>
+            <div class="crow"><div><b>03 442 8698</b>Give us a call, we answer</div></div>
+            <div class="crow"><div><b>Open from 6am daily</b>Early coffee before the trails and the slopes</div></div>
             <div class="socials">
               <a href="https://www.facebook.com/search/top?q=The%20Bakery%20Queenstown" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
               <a href="https://www.instagram.com/explore/search/keyword/?q=The%20Bakery%20Queenstown" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
@@ -1112,8 +546,8 @@
 
   <footer>
     <div class="footer-inner">
-      <span>&copy; 2026 The Bakery Queenstown. Fresh daily on Shotover Street.</span>
-      <span>Open from 6am &bull; Queenstown, New Zealand</span>
+      <span>&copy; <span id="yr">2026</span> The Bakery Queenstown. Fresh daily on Shotover Street.</span>
+      <span>Open from 6am &middot; Queenstown, New Zealand</span>
     </div>
   </footer>
 
@@ -1125,21 +559,10 @@
     });
     setTimeout(() => { if (loader.parentNode) { loader.classList.add("hidden"); } }, 2600);
 
-    const nav = document.querySelector(".nav");
-    const revealItems = document.querySelectorAll(".reveal");
-
-    (() => {
-      const s = document.createElement("div");
-      s.style.cssText = "position:absolute;top:42px;left:0;width:1px;height:1px";
-      document.body.appendChild(s);
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver((es) => {
-          nav.classList.toggle("scrolled", !es[0].isIntersecting);
-        }).observe(s);
-      } else {
-        nav.classList.add("scrolled");
-      }
-    })();
+    const half = Array.from({ length: 5 }, () =>
+      '<span><i>Pies</i>Breads</span><span><i>Sandwiches</i>Cakes &amp; slices</span><span><i>Cinnamon buns</i>Proper coffee</span>'
+    ).join("");
+    document.getElementById("ticker").innerHTML = half + half;
 
     document.querySelectorAll("a[data-gmail]").forEach((a) => {
       const to = a.getAttribute("data-user") + "@" + a.getAttribute("data-domain");
@@ -1151,10 +574,10 @@
     const rotq = document.getElementById("rotq");
     if (rotq && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const quotes = [
-        { t: '"This was my favourite pie that I have tried in New Zealand thus far. Recommend!"', w: "zhr bng \u00b7 Google review" },
-        { t: '"Pepper steak and mince and cheese pies were very good. Staff super friendly, would go here over queuing across the street any day!"', w: "Austen Virr \u00b7 Google review" },
-        { t: '"This bakery is the best bakery in New Zealand. Everything is delicious, the pies, sausage rolls, sweet treats, coffees."', w: "caitlin jenkins \u00b7 Google review" },
-        { t: '"Just as good with fab muffins and cinnamon swirls. Pies, breakfast pots, teas and coffee too."', w: "Shaun L \u00b7 Google review" }
+        { t: '"This was my favourite pie that I have tried in New Zealand thus far. Recommend!"', w: "zhr bng · Google review" },
+        { t: '"Pepper steak and mince and cheese pies were very good. Staff super friendly, would go here over queuing across the street any day!"', w: "Austen Virr · Google review" },
+        { t: '"This bakery is the best bakery in New Zealand. Everything is delicious, the pies, sausage rolls, sweet treats, coffees."', w: "caitlin jenkins · Google review" },
+        { t: '"Just as good with fab muffins and cinnamon swirls. Pies, breakfast pots, teas and coffee too."', w: "Shaun L · Google review" }
       ];
       const qt = document.getElementById("rotqText"), qw = document.getElementById("rotqWho");
       let qi = 0;
@@ -1169,16 +592,21 @@
       }, 6200);
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    revealItems.forEach((item) => observer.observe(item));
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("visible"));
+    }
+    document.getElementById("yr").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
